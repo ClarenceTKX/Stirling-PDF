@@ -188,7 +188,7 @@ function ViewerPageContainer({
         WebkitUserSelect: "none",
         MozUserSelect: "none",
         msUserSelect: "none",
-        boxShadow: "0 2px 8px rgba(0, 0, 0, 0.15)",
+        boxShadow: "var(--c-page-shadow)",
       }}
       draggable={false}
       onDragStart={(e) => e.preventDefault()}

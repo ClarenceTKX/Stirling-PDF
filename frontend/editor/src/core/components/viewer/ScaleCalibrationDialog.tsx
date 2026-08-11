@@ -166,7 +166,10 @@ export function ScaleCalibrationDialog({
 
         {/* Preview: show calculated scale */}
         {previewScale && (
-          <Text size="sm" c="blue">
+          <Text
+            size="sm"
+            style={{ color: "var(--c-accent-fg, var(--c-primary))" }}
+          >
             {t(
               "scaleSettings.calculatedScale",
               "Calculated scale (1 page unit = X real units)",

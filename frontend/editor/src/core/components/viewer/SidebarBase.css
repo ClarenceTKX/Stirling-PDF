@@ -1,23 +1,13 @@
 /* Shared Sidebar Base - Common styles for all viewer sidebars */
 
-/* Container */
+/* Container — a flat panel separated from the canvas by tone and a hairline,
+   not by a gradient and a drop shadow. Dropping the backdrop-filter also drops
+   a per-frame compositing cost on a surface that scrolls thumbnails. */
 .sidebar-base {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--c-bg-raised) 96%, transparent),
-    color-mix(in srgb, var(--c-bg) 90%, transparent)
-  );
-  border-left: 1px solid
-    color-mix(in srgb, var(--c-border-subtle) 75%, transparent);
-  box-shadow: -2px 0 16px
-    color-mix(
-      in srgb,
-      var(--shadow-color, color-mix(in srgb, black 35%, transparent)) 20%,
-      transparent
-    );
-  backdrop-filter: blur(12px);
+  background: var(--c-bg-raised);
+  border-left: 1px solid var(--c-border-subtle);
 }
 
 /* Header Section */
@@ -34,13 +24,14 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  font-family: var(--font-serif);
 }
 
 .sidebar-base__header-icon {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: var(--mantine-color-blue-6);
+  color: var(--c-accent-fg, var(--c-primary));
   font-size: 1.1rem;
 }
 

@@ -182,4 +182,52 @@
   --p-c-ffc107: #ffc107;
   --p-c-c2c8e0: #c2c8e0;
   --p-c-4f8ef5: #4f8ef5;
+
+  /* ── Warm palette (Claude-aesthetic default) ─────────────────────────────
+     Three ramps that supply the app's default skin: sand = light neutrals,
+     umber = dark neutrals, clay = accent. The cool gray/zinc/blue ramps above
+     are retained — decorative and legacy surfaces still reference them. */
+
+  /* Warm light neutrals. -150 is the ivory canvas, -50 the raised oat tone. */
+  --p-sand-50: #faf9f5;
+  --p-sand-100: #f5f4ee;
+  --p-sand-150: #f0eee6;
+  --p-sand-200: #ebe9df;
+  --p-sand-250: #e5e3da;
+  --p-sand-300: #dad7ca;
+  --p-sand-400: #b8b5a6;
+  --p-sand-500: #8c8a80;
+  /* Subtle body text on the -150 canvas: 5.0:1, the lightest weight that
+     still clears 4.5:1 there (mirrors why --p-gray-550 exists). */
+  --p-sand-550: #6e6c64;
+  --p-sand-600: #57554e;
+  --p-sand-700: #403e39;
+  --p-sand-800: #2b2a26;
+  --p-sand-900: #1a1917;
+  --p-sand-950: #141413;
+
+  /* Warm dark neutrals. -900 is the dark canvas, -850 the raised tone. */
+  --p-umber-100: #edebe3;
+  --p-umber-200: #c2c0b6;
+  /* Subtle text on the dark surface: 4.9:1. The obvious mid-tone (#8f8d84)
+     only reaches 4.1:1 there, so this is nudged light enough to clear 4.5. */
+  --p-umber-300: #9d9b91;
+  --p-umber-500: #57564f;
+  --p-umber-600: #45443f;
+  --p-umber-700: #3a3a37;
+  --p-umber-750: #30302e;
+  --p-umber-800: #2b2a28;
+  --p-umber-850: #262624;
+  --p-umber-900: #1f1e1d;
+  --p-umber-950: #191918;
+
+  /* Clay accent. -500 is the base hue; -600 fills in light mode (deeper, so a
+     white label keeps contrast parity with the outgoing blue), -700 and -300
+     are the foreground weights for accent-as-text on light/dark surfaces. */
+  --p-clay-300: #e8a183;
+  --p-clay-400: #e08a66;
+  --p-clay-500: #d97757;
+  --p-clay-600: #c96442;
+  --p-clay-700: #a84b2f;
+  --p-clay-800: #7d3722;
 }

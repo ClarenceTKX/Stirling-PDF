@@ -289,7 +289,7 @@ function AnnotationTypeIcon({ ann }: { ann: PdfAnnotationObject }) {
       icon={iconName}
       width="1.25rem"
       height="1.25rem"
-      style={{ flexShrink: 0, color: "var(--mantine-color-blue-5)" }}
+      style={{ flexShrink: 0, color: "var(--c-accent-fg, var(--c-primary))" }}
     />
   );
 }
@@ -901,7 +901,7 @@ export function CommentsSidebar({
                             p="sm"
                             style={{
                               border: selectedAnnotationIds.has(id)
-                                ? "1px solid var(--mantine-color-blue-3)"
+                                ? "1px solid var(--c-accent-fg, var(--c-primary))"
                                 : "1px solid var(--c-border-subtle)",
                               borderRadius: 8,
                               backgroundColor: "var(--c-surface-raised)",
@@ -1099,7 +1099,7 @@ export function CommentsSidebar({
                                           pl="xs"
                                           style={{
                                             borderLeft:
-                                              "2px solid var(--mantine-color-blue-3)",
+                                              "2px solid var(--c-accent-fg, var(--c-primary))",
                                           }}
                                         >
                                           <Box style={{ minWidth: 0 }}>
@@ -1139,7 +1139,13 @@ export function CommentsSidebar({
                                                       );
                                                     }}
                                                   >
-                                                    <Text size="xs" c="blue">
+                                                    <Text
+                                                      size="xs"
+                                                      style={{
+                                                        color:
+                                                          "var(--c-accent-fg, var(--c-primary))",
+                                                      }}
+                                                    >
                                                       {t(
                                                         "annotation.editText",
                                                         "Edit",
@@ -1253,7 +1259,7 @@ export function CommentsSidebar({
                                     styles={{
                                       input: {
                                         borderColor:
-                                          "var(--mantine-color-blue-3)",
+                                          "var(--c-accent-fg, var(--c-primary))",
                                       },
                                     }}
                                   />

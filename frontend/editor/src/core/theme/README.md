@@ -16,7 +16,7 @@ Read this before touching colours or theming anywhere in the frontend.
 
 | File | Role |
 |---|---|
-| `primitives.css` | **The palette.** 41 literal colours (`--p-*`) — one neutral ramp (`--p-gray-*` light, `--p-zinc-*` dark) + status hues (blue/green/amber/red). The ONLY place literals live. |
+| `primitives.css` | **The palette.** Literal colours (`--p-*`). The active skin is warm: `--p-sand-*` (light neutrals), `--p-umber-*` (dark neutrals), `--p-clay-*` (accent). The older cool ramps (`--p-gray-*`, `--p-zinc-*`, `--p-blue-*`) remain because decorative, categorical and legacy surfaces still reference them. The ONLY place literals live. |
 | `colors.css` | **Semantic tokens** (`--c-*`), mapped from primitives per theme. This is what you should reference. |
 | `dimensions.css` | Non-colour tokens: spacing, radius, z-index, type, motion. |
 | `index.css` | Barrel that `@import`s the above. Imported by `ThemeProvider` (and Storybook). |
@@ -40,17 +40,17 @@ Reference these, not primitives, wherever possible:
 The **mode** and the **accent colour** are independent.
 
 - `preferences.theme` is the mode: `light` | `dark` | `system` (System follows the OS). There is no separate "custom" or "midnight" mode any more.
-- Light and dark each have their **own accent**: `preferences.lightPrimary` / `preferences.darkPrimary` (both default `#3b82f6` blue).
-- `ThemeProvider` resolves the mode to a concrete `light`/`dark` base, picks that side's accent, and **always** sets `data-app-theme="custom"` on `<html>`. So the custom-tint blocks in `colors.css` are the only themed blocks that apply — the chosen accent drives every accent **and** a subtle app-wide surface tint. With the default blue the tint is near-neutral.
+- The default accent is **clay** — `--p-clay-600` (`#c96442`) for light fills, `--p-clay-500` (`#d97757`) for dark. Fills use the deeper light weight so a white label keeps ~3.9:1; `--c-accent-fg` (`--p-clay-700` light / `--p-clay-300` dark) is the weight for accent-as-text, and clears 4.5:1 in both modes.
+- `ThemeProvider` resolves the mode to a concrete `light`/`dark` base and **always** sets `data-app-theme="custom"` **and `data-accent="default"`** on `<html>`. That matters for specificity: the `[data-accent="default"]` blocks at the end of `colors.css` are what actually paint surfaces, while the plain `[data-app-theme="custom"]` blocks supply `--c-primary`. Change a surface in the wrong one of those and nothing happens.
+- The accent-tint blocks (accent mixed into every surface) are therefore dormant in the shipping app; they only apply if `data-accent` is ever set to something other than `default`.
 - Selection attributes on `<html>`: `data-theme` = `light|dark` (SUI + the tint blocks), `data-mantine-color-scheme` = `light|dark` (Mantine).
 
-### Custom-theme contrast guardrails (`core/utils/customPrimary.ts`)
+### Accent foreground vs fill
 
-Because the accent is user-chosen, `deriveAccessiblePrimary(pick, base)` clamps it and injects three vars on `<html>`:
-
-- `--user-primary` → `--c-primary`. Lightness-clamped so it can't collapse into the base (dark floor `L ≥ 0.42`, light ceil `L ≤ 0.6`). Used for **fills**.
-- `--user-primary-on` → `--c-text-on-primary`. White by default; flips to **black only for genuinely light picks** (relative-luminance cutoff `0.62`, so saturated amber/green/cyan keep white text).
-- `--user-accent-fg` → `--c-accent-fg`. The accent tuned as a **foreground** (text/icon on the app surface): forced light on dark bases (`L ≥ 0.62`), dark on light (`L ≤ 0.45`), so accent text never goes dark-on-dark.
+There is no runtime accent derivation any more: `core/utils/customPrimary.ts` and its
+`--user-*` vars are **gone**, and the accent is a fixed pair of tokens per mode set in
+`colors.css`. If you reintroduce a user-chosen accent, it needs its own contrast clamps —
+the ones documented here previously no longer exist to lean on.
 
 **Rule of thumb:** a filled control's background uses `--c-primary` with its label on `--c-text-on-primary`; an accent used **as text/icon on a surface** (nav selection, links, tool-header text) uses `--c-accent-fg`. Reference it as `var(--c-accent-fg, var(--c-primary))` — the fallback keeps non-custom builds (where `--c-accent-fg` is unset) on the raw primary.
 
